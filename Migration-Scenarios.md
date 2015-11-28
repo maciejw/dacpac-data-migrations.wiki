@@ -46,5 +46,5 @@ when we use Visual Studio and SSDT project, we have intellisense and project can
 
 To solve this issue, we should differentiate migration scripts, one kind of script is a script that we want to apply to new database instance always when we deploy from scratch. Good example of this is script that seeds dictionary table. Another kind of script what we want to remove is that one that copied our data for example from obsolete parts of schema.
 
-
+After Tick cycle we have database scripts and data that can be applied from scratch. Scripts from Tock cycle can be applied on its own also, but they can contain come obsolete data. Migrations should be written is such a way that they should be possible to apply them to database deployed from scratch.
 
