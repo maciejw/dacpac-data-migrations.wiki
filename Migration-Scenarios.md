@@ -10,11 +10,33 @@ This concept of making contract obsolete and giving time people to adjust is use
 We can do the same to our database. We can change schema when our application changes, but we have to be certain that our database is compatible with previous version of an application. When we are sure that we will not rollback and nobody is using obsolete parts of schema, we can deploy our database again without deploying our application and remove obsolete parts of schema. Simple.
 
 ##Changes to schema:
+Changes can be performs in two cycles, lets name them Tick and Tock (after Intel model). Tick is breaking (it introduces new architecture) Tock is non breaking (old architecture is maintained).
 
-###Breaking changes
+###Breaking 
+As I mentioned before some kind of changes make our previous version of an application incompatible. These changes are:
 
-### Non breaking changes
+1. renaming column
+2. adding not null without default value
+3. concatenating columns
+4. splitting column
+5. moving some data from one table to another
+6. renaming table 
+7. changing one to many to many to many
+8. ... (if you think its worth mention specific change I missed here, tell me)
 
+All those changes can be planed in two stages. Making them non breaking.
+
+###Making breaking changes non breaking
+
+1. when we want to rename column, we can add column and copy data in migration script in Tock cycle, and remove obsolete column in next Tick cycle.
+2. turn off nullability in Tock cycle we feel null values, and in Tick cycle we turn off nullability.
+3. concatenation is the same as rename.
+4. splitting is the same as rename.
+5. moving data in Tock cycle leaves old columns in place, data is copied in migration script to new table, in Tick cycle we remove columns.
+6. table rename can be done in two ways, rename table and add table synonym for old one in Tock cycle, remove synonym in Tick cycle.
+7. one to many to many to many can be done by adding new table, populating it in migration script in Tock cycle, in Tick cycle we can remove foreign key in many table.
+
+When we downgrade our app, we can write some migration that copy missing data to old structures. 
 
 
 
