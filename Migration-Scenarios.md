@@ -9,3 +9,12 @@ This concept of making contract obsolete and giving time people to adjust is use
 
 We can do the same to our database. We can change schema when our application changes, but we have to be certain that our database is compatible with previous version of an application. When we are sure that we will not rollback and nobody is using obsolete parts of schema, we can deploy our database again without deploying our application and remove obsolete parts of schema. Simple.
 
+##Changes to schema:
+
+###Breaking changes
+
+### Non breaking changes
+
+
+
+
