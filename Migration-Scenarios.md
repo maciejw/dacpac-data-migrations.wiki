@@ -38,5 +38,13 @@ All those changes can be planed in two stages. Making them non breaking.
 
 When we downgrade our app, we can write some migration that copy missing data to old structures. 
 
+We can have as many Tock cycles as we want.
+
+##Changing project structure in Tick cycle.
+
+when we use Visual Studio and SSDT project, we have intellisense and project can be compiled and verified. Making Tick cycle also in project is very important, because, when we remove some data structures, some migration will be not applicable to new schema.
+
+To solve this issue, we should differentiate migration scripts, one kind of script is a script that we want to apply to new database instance always when we deploy from scratch. Good example of this is script that seeds dictionary table. Another kind of script what we want to remove is that one that copied our data for example from obsolete parts of schema.
+
 
 
