@@ -42,7 +42,7 @@ When we downgrade our app, we can write some migration that copy missing data to
 
 We can have as many Tock cycles as we want.
 
-##Changing project structure in Tick cycle.
+###Changing project structure in Tick cycle.
 
 when we use Visual Studio and SSDT project, we have intellisense and project can be compiled and verified. Making Tick cycle also in project is very important, because, when we remove some data structures, some migration will be not applicable to new schema.
 
