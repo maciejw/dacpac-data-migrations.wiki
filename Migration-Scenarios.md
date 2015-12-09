@@ -50,3 +50,6 @@ To solve this issue, we should differentiate migration scripts, one kind of scri
 
 After Tick cycle we have database scripts and data that can be applied from scratch. Scripts from Tock cycle can be applied on its own also, but they can contain come obsolete data. Migrations should be written is such a way that they should be possible to apply them to database deployed from scratch.
 
+##Examples
+Clone and review commits
+https://github.com/maciejw/dacpac-data-migrations/tree/examples
