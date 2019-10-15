@@ -1,4 +1,4 @@
-#Background
+# Background
 
 When MS released SSTD, I was so excited, I previously used database project in VS witch was separate Visual Studio edition back then as I remember and Red Gate. both of them were an interesting piece of software, they have so many option. Despite all of this, something has been missing. This part I missed the most was data migrations. It could have been done, but it was not effortless. I looked at many solutions, but I was not happy.
 
